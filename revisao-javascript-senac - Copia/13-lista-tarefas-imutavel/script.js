@@ -23,9 +23,17 @@ function concluirTarefa(lista, id) {
 }
 
 function removerTarefa(lista, id) {
-  // TODO:
-  // Retorne um NOVO array sem a tarefa informada.
+  return lista.filter((tarefa) => tarefa.id !== id);
 }
 
 // TODO:
 // Teste as três funções sem alterar diretamente tarefas.
+
+const comNovaTarefa = adicionarTarefa (tarefas, {
+  id : 4,
+  titulo: "Estudar imutabilidade",
+  concluidae: false
+});
+
+const comTarefaConcluida = concluirTarefa(comNovaTarefa, 2);
+const semPrimeiraTarefa = removerTarefa(comTarefaConcluida, 1);
